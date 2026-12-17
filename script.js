@@ -59,6 +59,11 @@ translateButton.addEventListener("click", async function () {
 
     const text = inputText.value.trim();
 
+    const textToTranslate =
+    text === text.toUpperCase()
+        ? text.toLowerCase()
+        : text;
+
     if (!text) {
         alert("Please enter some text!");
         return;
@@ -81,7 +86,7 @@ translateButton.addEventListener("click", async function () {
             sl: sourceLanguage.value,
             tl: targetLanguage.value,
             dt: "t",
-            q: text
+            q: textToTranslate
         });
 
         const apiURL =
